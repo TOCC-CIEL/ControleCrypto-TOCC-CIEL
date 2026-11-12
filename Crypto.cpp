@@ -9,7 +9,7 @@
 #include "fctChiffre.h"
 
 using namespace std;
-
+// j'avais déja fait le commit 2 en fait
 int main()
 {
     std::locale::global(std::locale("fr-FR")); // pour les accents
