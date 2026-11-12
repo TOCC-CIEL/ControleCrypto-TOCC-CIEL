@@ -5,14 +5,30 @@ using namespace std;
 
 void ChiffreCesarC(const char* const messageClair, char* const messageChif, const int cle)
 {
-	// A completer
-
+	int i = 0;
+	while (messageClair[i] != 0 && i < MAX - 1)
+	{
+		if (messageClair[i] != 0x20)
+			messageChif[i] = (messageClair[i] - 'a' + cle) % 26 + 'a';
+		else
+			messageChif[i] = 0x20;
+		i++;
+	}
+	messageChif[i] = 0;
 }
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
-	// A completer
-
+	int i = 0;
+	while (messageChif[i] != 0 && i < MAX - 1)
+	{
+		if (messageChif[i] != 0x20)
+			messageClair[i] = (messageChif[i] - 'a' - (cle % 26) + 26) % 26 + 'a';
+		else
+			messageClair[i] = 0x20;
+		i++;
+	}
+	messageClair[i] = 0;
 }
 
 void ForceBruteC(const char* const message)

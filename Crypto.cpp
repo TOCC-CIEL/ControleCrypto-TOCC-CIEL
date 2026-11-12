@@ -12,18 +12,31 @@ using namespace std;
 
 int main()
 {
-	std::locale::global(std::locale("fr-FR"));		// pour les accents
-	// Déclarion des variables
-	char choix = '1';
-	char masqueC[MAX];		// masque utilisé (chaine de char)
-	char mesClairC[MAX];	// message (chaine de char) 
-	char mesChifC[MAX];		// message chiffré (chaine de char)
-	int cle=0;				// Clé
-	size_t tailleMessage=0;	// taille d'un message en string
+    std::locale::global(std::locale("fr-FR")); // pour les accents
 
-	// Menu
-	
-		// A completer
+    char choix = '1';
+    char masqueC[MAX];        // masque utilisé (chaine de char)
+    char messageClairC[MAX];  // message (chaine de char)
+    char messageChifC[MAX];   // message chiffré (chaine de char)
+    int cle = 0;              // Clé
+    size_t tailleMessage = 0; // taille d'un message en string
 
-	return EXIT_SUCCESS;
+    cout << "Veuillez saisir la cle : ";
+    cin >> cle;
+    cin.ignore();
+
+    // Saisie du message
+    cout << "Entrez votre message en minuscules (espaces autorises) : ";
+    cin.getline(messageClairC, sizeof(messageClairC));
+    cout << "Message saisi : " << messageClairC << endl;
+
+    // Chiffrement
+    ChiffreCesarC(messageClairC, messageChifC, cle);
+    cout << "Message chiffre : " << messageChifC << endl;
+
+    // Déchiffrement
+    DechiffreCesarC(messageChifC, messageClairC, cle);
+    cout << "Message dechiffre : " << messageClairC << endl;
+
+    return EXIT_SUCCESS;
 }
