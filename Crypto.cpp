@@ -9,34 +9,40 @@
 #include "fctChiffre.h"
 
 using namespace std;
-// j'avais déja fait le commit 2 en fait
+
 int main()
 {
-    std::locale::global(std::locale("fr-FR")); // pour les accents
+    std::locale::global(std::locale("fr-FR"));
 
     char choix = '1';
-    char masqueC[MAX];        // masque utilisé (chaine de char)
-    char messageClairC[MAX];  // message (chaine de char)
-    char messageChifC[MAX];   // message chiffré (chaine de char)
-    int cle = 0;              // Clé
-    size_t tailleMessage = 0; // taille d'un message en string
+    char mesClairC[MAX];
+    char mesChifC[MAX];
+    int cle = 0;
 
     cout << "Veuillez saisir la cle : ";
     cin >> cle;
-    cin.ignore();
 
-    // Saisie du message
-    cout << "Entrez votre message en minuscules (espaces autorises) : ";
-    cin.getline(messageClairC, sizeof(messageClairC));
-    cout << "Message saisi : " << messageClairC << endl;
+    while (choix != '0')
+    {
+        cout << "\n1 - Chiffrer\n2 - Dechiffrer\n0 - Quitter\nVotre choix : ";
+        cin >> choix;
+        cin.ignore(); // Vide le tampon avant getline
 
-    // Chiffrement
-    ChiffreCesarC(messageClairC, messageChifC, cle);
-    cout << "Message chiffre : " << messageChifC << endl;
-
-    // Déchiffrement
-    DechiffreCesarC(messageChifC, messageClairC, cle);
-    cout << "Message dechiffre : " << messageClairC << endl;
+        if (choix == '1')
+        {
+            cout << "Entrez votre message en minuscules : ";
+            cin.getline(mesClairC, sizeof(mesClairC));
+            ChiffreCesarC(mesClairC, mesChifC, cle);
+            cout << "Message chiffre : " << mesChifC << endl;
+        }
+        else if (choix == '2')
+        {
+            cout << "Entrez votre message chiffre en minuscules : ";
+            cin.getline(mesChifC, sizeof(mesChifC));
+            DechiffreCesarC(mesChifC, mesClairC, cle);
+            cout << "Message en clair : " << mesClairC << endl;
+        }
+    }
 
     return EXIT_SUCCESS;
 }

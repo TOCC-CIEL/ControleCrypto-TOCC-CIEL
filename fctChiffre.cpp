@@ -19,6 +19,26 @@ void ChiffreCesarC(const char* const messageClair, char* const messageChif, cons
 
 void DechiffreCesarC(const char* const messageChif, char* const messageClair, const int cle)
 {
+
+	/*
+DEBUT
+	Initialiser l'indice i à 0
+
+	TANT QUE le caractère courant de messageChif n'est pas le caractère nul (0) ET que i < MAX - 1 FAIRE
+		SI le caractère courant de messageChif n'est pas un espace (0x20) ALORS
+			Décaler la lettre vers l'arrière dans l'alphabet selon la clé (avec modulo 26)
+			Stocker la lettre déchiffrée dans messageClair à l'indice i
+		SINON
+			Conserver l'espace (0x20) dans messageClair à l'indice i
+		FIN SI
+
+		Incrémenter i de 1
+	FIN TANT QUE
+
+	Ajouter le caractère nul (0) à la fin de messageClair à l'indice i
+FIN
+*/
+
 	int i = 0;
 	while (messageChif[i] != 0 && i < MAX - 1)
 	{
